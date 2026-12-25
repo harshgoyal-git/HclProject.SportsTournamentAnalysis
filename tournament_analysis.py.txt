@@ -1,0 +1,172 @@
+
+============================================================
+Task 1: Dataset overview
+============================================================
+Rows, columns: (193, 8)
+Columns: ['Match_ID', 'Match_Date', 'Match_Type', 'Team', 'Player_Name', 'Player_Points', 'Match_Duration_Mins', 'Match_Result']
+Match_ID                   str
+Match_Date                 str
+Match_Type                 str
+Team                       str
+Player_Name                str
+Player_Points          float64
+Match_Duration_Mins    float64
+Match_Result               str
+dtype: object
+  Match_ID  Match_Date  ... Match_Duration_Mins Match_Result
+0      M01  2026-01-05  ...                53.0          Win
+1      M01  2026-01-05  ...                53.0          Win
+2      M01  2026-01-05  ...                53.0          Win
+3      M01  2026-01-05  ...                53.0          Win
+4      M01  2026-01-05  ...                53.0         Loss
+
+[5 rows x 8 columns]
+
+============================================================
+Task 2: Missing values and duplicates
+============================================================
+Match_ID               0
+Match_Date             0
+Match_Type             0
+Team                   0
+Player_Name            0
+Player_Points          2
+Match_Duration_Mins    2
+Match_Result           0
+dtype: int64
+
+Rows that repeat a Match_ID: 169
+Fully duplicated rows: 1
+Repeated Match_ID + player rows: 1
+Rows after removing duplicates: 192
+
+============================================================
+Task 3: Handling missing values
+============================================================
+Missing before: {'Player_Points': 2, 'Match_Duration_Mins': 2}
+Missing after: {'Player_Points': 0, 'Match_Duration_Mins': 0}
+
+============================================================
+Task 4: Month and weekday
+============================================================
+Unreadable or missing dates: 0
+  Match_Date    Month Weekday
+0 2026-01-05  January  Monday
+1 2026-01-05  January  Monday
+2 2026-01-05  January  Monday
+3 2026-01-05  January  Monday
+4 2026-01-05  January  Monday
+
+============================================================
+Task 5: Tournament totals
+============================================================
+Total matches: 24
+Total points: 3527.0
+Average duration (mins): 50.04
+
+============================================================
+Task 11: Tuple and set
+============================================================
+Result labels: ('Win', 'Loss', 'Draw')
+Participating teams: ['Eagles', 'Lions', 'Sharks', 'Tigers']
+
+============================================================
+Task 12: Team wins dictionary
+============================================================
+{'Eagles': 3, 'Lions': 5, 'Sharks': 9, 'Tigers': 7}
+
+============================================================
+Tasks 6 and 9: Team ranking and win percentage
+============================================================
+        Matches  Total_Points  Wins  Win_Pct  Points_Rank  Wins_Rank
+Team                                                                
+Lions        12         933.0     5    41.67            1          3
+Tigers       12         914.0     7    58.33            2          2
+Sharks       12         903.0     9    75.00            3          1
+Eagles       12         777.0     3    25.00            4          4
+
+============================================================
+Task 7: Top 10 players
+============================================================
+   Player_Name    Team  Player_Points
+1         Ravi   Lions          320.0
+2        Rohit  Tigers          257.0
+3       Joseph  Sharks          255.0
+4        Karan   Lions          242.0
+5         Neha  Eagles          239.0
+6        Imran  Sharks          237.0
+7     Harpreet  Sharks          232.0
+8        Nitin  Tigers          226.0
+9         Aman  Tigers          223.0
+10       Vikas   Lions          220.0
+
+============================================================
+Task 8: Average points by match type / round
+============================================================
+Match_Type
+League     18.80
+Playoff    17.08
+Name: Player_Points, dtype: float64
+
+============================================================
+Task 10: Longest and shortest matches
+============================================================
+Longest:
+ Match_ID Match_Date  Match_Duration_Mins Match_Type
+     M08 2026-01-26                 60.0     League
+Shortest:
+ Match_ID Match_Date  Match_Duration_Mins Match_Type
+     M02 2026-01-08                 39.0     League
+     M04 2026-01-14                 39.0     League
+
+Duration summary:
+ count    24.00
+mean     50.04
+std       6.89
+min      39.00
+25%      43.00
+50%      51.00
+75%      57.00
+max      60.00
+Name: Match_Duration_Mins, dtype: float64
+
+============================================================
+Task 13: Player points statistics (per match)
+============================================================
+Mean: 18.37
+Median: 18.00
+Standard deviation: 7.72
+
+============================================================
+Task 14: Outliers and performance groups
+============================================================
+Q1=12.00, Q3=25.00, IQR=13.00, upper limit=44.50
+Unusually high scores: 1
+Match_ID Player_Name  Team  Player_Points
+     M07        Ravi Lions           62.0
+Performance_Group
+Average        112
+Low             43
+High            36
+Outstanding      1
+Name: count, dtype: int64
+
+============================================================
+Task 15: Player objects
+============================================================
+Ravi (Lions) - 320 points
+Rohit (Tigers) - 257 points
+Joseph (Sharks) - 255 points
+Karan (Lions) - 242 points
+Neha (Eagles) - 239 points
+
+============================================================
+Five observations
+============================================================
+1. Lions scored the most points (933), 26.5% of all points.
+2. Highest win percentage: Sharks at 75.0%.
+3. Top scorer: Ravi of Lions with 320 points.
+4. Matches averaged 50.0 minutes, ranging from 39 to 60 minutes.
+5. The average score per player per match was 18.4 (median 18.0); scores above the outlier limit of 44.5: 1.
+
+Files saved in 'outputs' folder.
